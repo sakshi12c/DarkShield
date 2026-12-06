@@ -1,0 +1,110 @@
+.ds-grid-bg {
+    background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+}
+
+.ds-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.045;
+}
+
+.ds-orb { position: absolute; border-radius: 9999px; filter: blur(90px); pointer-events: none; }
+
+.glass {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.neu {
+    background: linear-gradient(145deg, #172238, #0d1526);
+    box-shadow: 8px 8px 20px rgba(2, 6, 23, 0.7), -6px -6px 16px rgba(51, 65, 85, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.neu-inset {
+    background: #0c1424;
+    box-shadow: inset 5px 5px 12px rgba(2, 6, 23, 0.8), inset -4px -4px 10px rgba(51, 65, 85, 0.15);
+}
+
+.lift { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(2, 6, 23, 0.7); border-color: rgba(59, 130, 246, 0.4); }
+
+.overline-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #22d3ee;
+}
+
+.text-gradient {
+    background: linear-gradient(100deg, #3B82F6 0%, #06B6D4 45%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.btn-glow {
+    position: relative;
+    background: linear-gradient(135deg, #3B82F6, #06B6D4);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 10px 30px rgba(59, 130, 246, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    overflow: hidden;
+}
+.btn-glow:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(6, 182, 212, 0.45); filter: brightness(1.08); }
+.btn-glow:active { transform: translateY(0) scale(0.98); }
+.btn-glow::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -60%;
+    width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    animation: shine 2.8s ease-in-out infinite;
+}
+@keyframes shine { 0% { left: -60%; } 60%, 100% { left: 130%; } }
+
+.scan-beam {
+    position: absolute;
+    left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, #06B6D4, transparent);
+    box-shadow: 0 0 18px 4px rgba(6, 182, 212, 0.55);
+    animation: beam 2.6s ease-in-out infinite;
+}
+@keyframes beam { 0% { top: 4%; } 50% { top: 94%; } 100% { top: 4%; } }
+
+.radar-sweep {
+    background: conic-gradient(from 0deg, rgba(6, 182, 212, 0.45), rgba(6, 182, 212, 0) 28%);
+    animation: spin 3.5s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.float-a { animation: floatY 6s ease-in-out infinite; }
+.float-b { animation: floatY 7.5s ease-in-out infinite 1.2s; }
+.float-c { animation: floatY 5.5s ease-in-out infinite 0.6s; }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+.pulse-ring { animation: pulseRing 2.2s ease-out infinite; }
+@keyframes pulseRing { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(1.6); opacity: 0; } }
+
+.dropzone-active { border-color: #06B6D4 !important; background: rgba(6, 182, 212, 0.08) !important; }
+
+.scanlines::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.18) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .float-a, .float-b, .float-c, .radar-sweep, .scan-beam, .btn-glow::after, .pulse-ring { animation: none; }
+}

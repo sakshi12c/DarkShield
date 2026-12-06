@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+motor
+pymongo
+python-dotenv
+pydantic
+python-multipart
+reportlab
+requests
+beautifulsoup4
+dnspython
+httpx
+lxml

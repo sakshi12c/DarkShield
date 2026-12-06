@@ -1,0 +1,39 @@
+{
+  "summary": "Iteration 2 retest. All 6 fixes from iteration 1 are verified. Backend pytest: 28 of 28 pass. (1) The Amazon, Flipkart, Myntra and Meesho presets all return mode 'estimated' with 5 patterns each: Amazon 70 Medium, Flipkart 77 High, Myntra 75 High, Meesho 74 High. The UI shows 'Reference profile' and the estimated note. (2) SSRF and validation: loopback, private, link-local, ::1, 0.0.0.0, decimal-IP and localtest.me URLs return 400. An invalid URL returns 400. A device_id under 8 or over 64 chars returns 422. A URL over 2048 chars returns 422. (3) Evidence snippets end on sentence or word boundaries. (4) Browser OCR of sample_shot.png finds all 6 categories, including Confirm Shaming ('No thanks, I dont want savings') and Forced Actions. (5) All radar labels fit inside the SVG; the axis label is now 'Discounts'. The hero '90% OFF?' chip no longer covers the risk score. (6) Responsive checks covered 7 pages at 5 viewports (360x740, 390x844, 768x1024, 1024x700, 1920x800). No page scrolls horizontally: scrollWidth equals clientWidth everywhere. The only elements past the edge are decorative ds-orb blobs inside fixed or overflow-hidden parents. Hero floating chips are hidden below the md breakpoint. On mobile the scanner tabs read 'URL' and 'Screenshot' and fit. Regression flows pass: URL preset scan, PDF download, screenshot OCR scan, history list and view, the mobile hamburger nav, the 8-question quiz, and checklist ?scan=<id> showing the site name and a 3/5 'Proceed with Caution' verdict.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/scan/url", "issue": "SSRF via redirect is still possible. is_public_host checks only the first host, and fetch_page uses httpx follow_redirects=True without checking each hop. A public URL that answers 302 to http://127.0.0.1:8001/... would be followed. Both public redirectors I tried returned 403 to the server, so I could not exploit it end to end; this finding comes from reading the code. DNS rebinding (the name is resolved again at fetch time) is also not handled."},
+      {"endpoint": "detector.rule_detect", "issue": "The same evidence appears under two categories. 'Only 2 left in stock!' is listed as evidence for both Fake Urgency and Scarcity, so it is counted twice in the score."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home hero scanner card (md and up: 768, 1024, 1920)", "issues": ["The floating 'Hidden Cost' chip on the right covers the Fake Urgency percentage ('92%') in the card."]},
+      {"screen": "Results (desktop)", "issues": ["The 'Scanned' meta value is cut off ('12/6/2026, 6:48:29 ...').", "The Risk Meter card leaves a large empty area below the gauge, because it stretches to the height of the radar and bars row."]},
+      {"screen": "Results (mobile 390)", "issues": ["The 3 action buttons (Scan again, Smart Buyer Checklist, Download PDF) stack with different widths. Making them full width or a 2-column grid would look cleaner."]},
+      {"screen": "Results estimated note", "issues": ["The note says 'This site blocks automated page access', but Flipkart can be fetched and still falls back to estimated because few patterns are found live. The wording is slightly inaccurate."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_darkshield_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "LOW: Stop SSRF through redirects. Set follow_redirects=False and follow up to about 5 hops by hand, running is_public_host on each Location. Or use an httpx event hook or transport that checks the resolved IP.",
+    "LOW: Move the hero 'Hidden Cost' chip so it does not cover the Fake Urgency percentage at md and wider.",
+    "LOW: Show the full Scanned date (shorter format or wrapping). Consider removing duplicate evidence across categories.",
+    "LOW: Change the estimated-note wording to something like 'Live page access was limited or blocked...'."
+  ],
+  "critical_code_review_comments": [
+    "detector.fetch_page: follow_redirects=True skips the SSRF host check on redirect hops.",
+    "server.scan_url: is_public_host resolves DNS, then httpx resolves it again (TOCTOU / DNS rebinding).",
+    "GET /api/scans/{id} and /pdf still need no device_id, so anyone with a scan id can read it (acceptable for share links).",
+    "The history page shows 'Loading...' for several seconds on a cold first load. The data does arrive."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (28/28)", "frontend": "100% of functional flows; minor design notes only"},
+  "seed_data_creation": "None. Test scans used the device ids TEST_dev_*, TEST_ui_it2_desk, TEST_ui_it2_mob1, TEST_ssrf_r1 and TEST_ssrf_r2. All of them were deleted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with: cd /app/backend && REACT_APP_BACKEND_URL=<url> pytest tests/test_darkshield_api.py -n0. Run it single-process because the tests share a module-level list. In Playwright use page.goto(..., wait_until='domcontentloaded'); the default load wait hangs. Checklist ?scan= takes a scan id, not a site name. Browser OCR of sample_shot.png takes about 3s."
+}

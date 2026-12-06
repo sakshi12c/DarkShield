@@ -1,0 +1,45 @@
+{
+  "summary": "First run, testing backend and frontend. Backend pytest: 13 of 16 pass. All 3 failures come from one bug: the Amazon, Flipkart and Myntra presets return analysis_mode 'live' with 0-1 patterns instead of 'estimated' with patterns. Meesho works (estimated, High, 72). Screenshot JSON scan, history list/get/delete/clear, device isolation, 404s and PDF all pass. Every scan finishes in under 3s. Frontend: URL scan, presets, the 4-step scanning overlay, the results dashboard (gauge, radar and bar charts, pattern cards, recommendations, PDF download), screenshot mode (dropzone and upload only, preview, tesseract OCR in about 2.8s, extracted text panel), history (view, delete, clear all with cancel and confirm), the 8-question quiz, the checklist verdict for every count 0-5, the checklist ?scan= site name, no 'AI' wording on any page, a single 'Start Scan' hero button, and the 390px mobile nav and layouts all work.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/scan/url (presets amazon.in / flipkart.com / myntra.com)", "issue": "fetch_page in detector.py treats bot or maintenance pages as live content. Amazon returns a 159-char interstitial ('Click the button below to continue shopping'). Myntra returns a 77-char 'Site Maintenance Oops! Something went wrong' page. Both pass the check (status<400, len>=50, no 'captcha'), so mode='live', 0 patterns, risk 6 Low, summary 'No known dark pattern phrases'. Flipkart returns the real homepage, which has only 1 pattern (misleading_discount, score 20 Low). The UI shows Amazon as 'Low Risk / Live page analysis', which contradicts the spec. Meesho works only because it returns 403.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "POST /api/scan/url", "issue": "SSRF: the backend fetches any URL the user gives, including internal hosts such as http://127.0.0.1:8001/... There is no check for private, loopback or link-local addresses."},
+      {"endpoint": "POST /api/scan/url", "issue": "URL validation is very loose: any value containing '.' passes. There is no max length on url or device_id, and an empty device_id is accepted."},
+      {"endpoint": "detector.rule_detect", "issue": "Evidence snippets are cut at a fixed ±25 characters, so they break mid-word (e.g. 'y 1 left.', 'SH SALE - 90%', 'nks, I dont'). A snippet can also show text from a neighbouring pattern (e.g. the Hidden Costs card shows the 'left in stock! Hurry up' text)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Screenshot OCR -> Confirm Shaming detection", "issue": "Tesseract reads 'I' as '|' ('No thanks, | dont want savings'), so Confirm Shaming is missed. The sample screenshot finds 5 of 6 categories. Fix: before detection, replace a lone '|' with 'I' (in ocr.js or the backend), or loosen the regexes to accept [i|l1].", "selector": "[data-testid=extracted-text-panel]", "priority": "MEDIUM"},
+      {"component": "PatternRadar (Charts.jsx)", "issue": "The 'Misleading Discounts' axis label is clipped on the left at desktop width ('sleading Discounts').", "selector": "[data-testid=results-dashboard] .recharts-surface", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Preset scan Amazon/Myntra/Flipkart", "issue": "Same root cause as the backend issue: the results page shows Low risk, 0-1 patterns and 'Live page analysis' instead of 'Reference profile'.", "affected_selectors": ["[data-testid=preset-amazon-btn]", "[data-testid=result-analysis-mode]"]}
+    ],
+    "design_issues": [
+      {"screen": "Home hero scanner card", "issues": ["The floating '90% OFF?' chip covers the 'Risk score' label and number in HeroScannerCard."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_darkshield_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "HIGH: Make the reference_profile fallback dependable for the presets. Option 1: always merge reference_profile(url) phrases when the host is amazon, flipkart, myntra or meesho and the live text yields fewer than 3 patterns, then set mode='estimated'. Option 2: improve block detection, e.g. text < 500 chars or phrases like 'continue shopping', 'site maintenance', 'something went wrong', 'access denied', 'robot', 'are you a human'.",
+    "MEDIUM: Normalise OCR text ('|' -> 'I', curly apostrophes -> ') before rule_detect so Confirm Shaming is caught from screenshots.",
+    "LOW: Block private, loopback and link-local hosts in fetch_page (SSRF).",
+    "LOW: Make evidence snippets end on word boundaries; fix the clipped radar axis label; fix the hero chip that covers the risk score."
+  ],
+  "critical_code_review_comments": [
+    "detector.fetch_page: the blocked heuristic only checks status, a length under 50 and 'captcha'. Interstitial and maintenance pages pass it.",
+    "server.scan_url: when the page is not live, has no reference profile, but the blocked text still matched rules, the scan is labelled 'live'. This is misleading.",
+    "errMsg in lib/api.js returns detail as is. For 422 responses detail is an array of objects, which can render badly in the toast.",
+    "GET /api/scans/{id} and /pdf need no device_id, so anyone with the id can read a scan. This is acceptable for share links but should be a deliberate choice."
+  ],
+  "updated_files": ["/app/backend/tests/test_darkshield_api.py (screenshot tests changed from multipart upload to the JSON {text, filename, device_id} format; preset 'estimated or live with >=3 patterns' assertion and <10s check added)"],
+  "success_rate": {"backend": "81% (13/16, all failures share one root cause)", "frontend": "92%"},
+  "seed_data_creation": "None. All test scans used TEST_ device ids (TEST_dev_*, TEST_ui_dev_a1, TEST_ui_dev_mob, TEST_ssrf) and were deleted afterwards.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with: cd /app/backend && REACT_APP_BACKEND_URL=... pytest tests/test_darkshield_api.py. pytest.ini uses xdist loadscope, and the tests share a module-level 'created' list, so keep them in one module. Preset results depend on what the sites return to the server IP (Amazon interstitial, Myntra maintenance page, Meesho 403). OCR in the browser takes about 3s. The sample_shot.png OCR output is known.",
+  "rca of the issue": "Preset scans come back as 'live' with no patterns. To reproduce, run python /tmp/f.py, which calls detector.fetch_page on the 4 preset URLs. Amazon returns live=True with a 159-char 'Click the button below to continue shopping' page. Myntra returns live=True with a 77-char 'Site Maintenance' page. Because live=True, the reference_profile branch is skipped. Fix: improve the block heuristic or always merge reference profiles for known preset hosts."
+}

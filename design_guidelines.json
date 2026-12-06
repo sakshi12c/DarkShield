@@ -1,0 +1,194 @@
+{
+  "project_name": "DarkShield",
+  "tagline": "Shop Smarter. Detect Deception.",
+  "app_type": "saas_app",
+  "theme_strategy": {
+    "default_mode": "dark",
+    "theme_rationale": "Cybersecurity and forensic deception analysis naturally belongs to a deep obsidian/slate dark theme (#0F172A). Light text on dark textured surfaces conveys high precision, tactical clarity, and terminal-grade vigilance.",
+    "background_base": "#0F172A",
+    "card_surface": "#1E293B",
+    "card_surface_elevated": "#334155"
+  },
+  "color_palette": {
+    "background": "#0F172A",
+    "surface": "#1E293B",
+    "surface_subtle": "#162033",
+    "surface_glass": "rgba(30, 41, 59, 0.75)",
+    "border_subtle": "rgba(148, 163, 184, 0.15)",
+    "border_active": "rgba(59, 130, 246, 0.4)",
+    "primary": "#3B82F6",
+    "primary_hover": "#2563EB",
+    "primary_glow": "rgba(59, 130, 246, 0.25)",
+    "secondary": "#8B5CF6",
+    "secondary_glow": "rgba(139, 92, 246, 0.25)",
+    "accent": "#06B6D4",
+    "accent_glow": "rgba(6, 182, 212, 0.25)",
+    "success": "#22C55E",
+    "warning": "#F59E0B",
+    "danger": "#EF4444",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#94A3B8",
+    "text_muted": "#64748B"
+  },
+  "dark_patterns_taxonomy": [
+    {
+      "id": "fake_urgency",
+      "name": "Fake Urgency",
+      "severity": "High",
+      "color": "#EF4444",
+      "icon": "Timer",
+      "description": "Fabricated countdown timers that reset upon refresh or artificial 'Sale ends in 02:14' pressure tactics."
+    },
+    {
+      "id": "scarcity",
+      "name": "Artificial Scarcity",
+      "severity": "Medium",
+      "color": "#F59E0B",
+      "icon": "AlertTriangle",
+      "description": "Bogus stock alerts such as 'Only 2 items left! 38 people viewing right now'."
+    },
+    {
+      "id": "hidden_costs",
+      "name": "Hidden Costs & Sneaking",
+      "severity": "High",
+      "color": "#EF4444",
+      "icon": "Receipt",
+      "description": "Undisclosed convenience fees, mandatory packaging charges, or auto-selected donation checkboxes slipped in at final checkout."
+    },
+    {
+      "id": "confirm_shaming",
+      "name": "Confirm Shaming",
+      "severity": "Medium",
+      "color": "#8B5CF6",
+      "icon": "ThumbsDown",
+      "description": "Emotionally manipulative opt-out links like 'No thanks, I hate saving money' or 'I prefer paying full price'."
+    },
+    {
+      "id": "forced_action",
+      "name": "Forced Action / Obstruction",
+      "severity": "Medium",
+      "color": "#06B6D4",
+      "icon": "Lock",
+      "description": "Mandatory account creation, forced newsletter subscription or tricky multi-step cancellation mazes."
+    },
+    {
+      "id": "misleading_discount",
+      "name": "Misleading Discounts",
+      "severity": "High",
+      "color": "#EF4444",
+      "icon": "Percent",
+      "description": "Inflated strike-through reference prices (was $299, now $49) where the original price never existed."
+    }
+  ],
+  "typography": {
+    "font_family_heading": "Outfit, system-ui, -apple-system, sans-serif",
+    "font_family_body": "Inter, system-ui, -apple-system, sans-serif",
+    "font_family_mono": "JetBrains Mono, Menlo, monospace",
+    "rules": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-tight text-slate-100",
+      "h4": "text-lg sm:text-xl font-medium text-slate-200",
+      "body": "text-sm sm:text-base text-slate-300 leading-relaxed",
+      "mono_label": "font-mono text-xs uppercase tracking-widest text-cyan-400"
+    }
+  },
+  "surfaces_and_effects": {
+    "glassmorphism": "backdrop-blur-xl bg-slate-900/80 border border-slate-700/50 shadow-[0_8px_32px_rgba(0,0,0,0.37)]",
+    "glassmorphism_card": "backdrop-blur-md bg-slate-800/60 border border-slate-700/60 rounded-2xl shadow-lg hover:border-blue-500/40 transition-colors duration-200",
+    "tactical_border": "border border-slate-800 hover:border-slate-700 transition-colors",
+    "soft_3d_lift": "transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,23,42,0.8)]",
+    "scanline_effect": "relative overflow-hidden before:absolute before:inset-0 before:bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%)] before:bg-[length:100%_4px] before:pointer-events-none",
+    "radar_sweep_animation": "animate-[spin_4s_linear_infinite]"
+  },
+  "layout_and_pages": {
+    "header": {
+      "style": "sticky top-0 z-50 backdrop-blur-xl bg-[#0F172A]/85 border-b border-slate-800/80 px-4 sm:px-8 py-3.5 flex items-center justify-between",
+      "elements": [
+        "Brand Logo (Shield icon + 'DarkShield' with cyber cyan glow)",
+        "Navigation items: Home, Scanner, History, Awareness Quiz, About",
+        "Right action: Quick Scan CTA button + Live Threat Pulse badge"
+      ]
+    },
+    "pages": {
+      "home": {
+        "hero_section": "High visual impact cybersecurity command center. Split 2-column or asymmetrical hero. Left: Overline badge 'AI-POWERED DECEPTION AUDITOR', H1 'Expose Hidden Traps Before You Checkout', dynamic subtext, URL quick-scan input preview, stats badges. Right: Large 3D Holographic Scanner Card with floating threat chips (Fake Urgency, Confirm Shaming), live radar sweep, and interactive sample e-commerce card previewing detected dark patterns.",
+        "interactive_demo": "Interactive sandbox allowing user to toggle between 'Deceptive E-commerce View' and 'DarkShield X-Ray View' showing instant red flag markers.",
+        "feature_grid": "Bento-style 6-pattern highlight grid with severity ratings, visual examples, and regulatory context (FTC / Consumer Protection)."
+      },
+      "scanner": {
+        "modes": ["URL Mode", "Screenshot OCR Mode"],
+        "url_mode": {
+          "large_url_input": "Full width modern command-bar style input with validation and clear button",
+          "preset_buttons": ["Amazon", "Flipkart", "Myntra", "Meesho"],
+          "action": "Animated Scan Button with pulsating scanner beam"
+        },
+        "screenshot_mode": {
+          "drag_drop_zone": "Large drag-and-drop zone with animated upload pulse, dashed border, accepted formats (.png, .jpg, .webp)",
+          "preview_area": "Instant visual preview with simulated scanning bounding boxes and remove button",
+          "action": "Analyse Screenshot button with immediate OCR detection feedback (NO text inputs)"
+        },
+        "scanning_modal_steps": [
+          "Connecting to target endpoint...",
+          "Analyzing DOM & visual cues...",
+          "Detecting deceptive patterns...",
+          "Calculating Dark Pattern Risk Index...",
+          "Compiling audit report..."
+        ]
+      },
+      "results_dashboard": {
+        "risk_gauge": "Large circular animated SVG score meter with color-coded needle/gradient (0-30 Low/Green, 31-70 Medium/Amber, 71-100 High/Red)",
+        "score_summary": "Overall risk level badge, total patterns found count, deceptive UI density metric",
+        "pattern_cards": "Interactive cards for each identified deceptive instance with severity pill, detected snippet, screenshot excerpt, and psychological manipulation breakdown",
+        "charts": "Recharts Radar/Bar chart showing deception breakdown across 6 core categories",
+        "recommendations_panel": "Tactical advice for consumer protection: 'How to bypass this trap', 'Fair price estimate', 'Report to Consumer Forum'",
+        "export": "Download PDF Report button generating formatted executive report summary"
+      },
+      "scan_history": {
+        "features": "List of previous scans stored in localStorage/backend with timestamp, store domain, risk score badge, patterns summary, view results button, and delete single / clear all controls"
+      },
+      "awareness_quiz": {
+        "structure": "8 interactive scenario-based questions with genuine e-commerce traps (e.g. 'Only 1 left in stock', 'No thanks, I hate discounts', sneaky warranty check). Real-time feedback, explanation breakdowns, and final awareness scorecard with rank (Novice, Vigilant Shopper, Dark Pattern Master)."
+      },
+      "about": {
+        "mission": "Why DarkShield exists: E-commerce deception costs consumers billions. Educational manifesto and compliance mapping to FTC & global standards.",
+        "team_architecture": "Overview of algorithmic heuristics, visual OCR classifiers, and community awareness goal."
+      }
+    }
+  },
+  "image_urls": {
+    "hero_mockup_keyboard": {
+      "url": "https://images.unsplash.com/photo-1763872011479-aa293bf083a8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwyfHxlY29tbWVyY2UlMjBzaG9wcGluZyUyMGNhcnQlMjBvbmxpbmUlMjBzdG9yZXxlbnwwfHx8fDE3OTY1Mzc3MDd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Tactile high-contrast 'Buy Now' keyboard button showing compulsive checkout triggers",
+      "placement": "Home page Deceptive Anatomy section or Hero ambient visual"
+    },
+    "cyber_dashboard_status": {
+      "url": "https://images.unsplash.com/photo-1751448555253-f39c06e29d82?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwyfHxjeWJlciUyMHNlY3VyaXR5JTIwcmFkYXIlMjBzaGllbGQlMjBkYXRhfGVufDB8fHx8MTc5NjUzNzcwN3ww&ixlib=rb-4.1.0&q=85",
+      "description": "Security and privacy checklist interface representing DarkShield real-time verification",
+      "placement": "About page technology overview or Scanner verification visual"
+    },
+    "ecommerce_cart_isometric": {
+      "url": "https://images.unsplash.com/photo-1674027392857-9aed6e8ecab9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwzfHxlY29tbWVyY2UlMjBzaG9wcGluZyUyMGNhcnQlMjBvbmxpbmUlMjBzdG9yZXxlbnwwfHx8fDE3OTY1Mzc3MDd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Isometric shopping cart and analytics chart on deep blue backdrop",
+      "placement": "Awareness Quiz intro card or Results summary header"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Ensure all components use .js / .jsx format (React 19, tailwindcss, framer-motion, lucide-react, recharts). Do not create .ts or .tsx files.",
+    "Implement real preset scanning behaviors for Amazon, Flipkart, Myntra, and Meesho with authentic deceptive patterns (e.g., Meesho hidden return fee, Amazon prime confirm-shaming popover, Myntra fake countdown timer, Flipkart artificial scarcity).",
+    "In Screenshot mode, provide instant simulated visual bounding boxes on the uploaded screenshot with interactive pins highlighting detected dark patterns.",
+    "Ensure circular risk gauge is smooth, interactive, and visually stunning with color ranges: 0-30 Low (Green #22C55E), 31-70 Medium (Amber #F59E0B), 71-100 High (Red #EF4444).",
+    "Persist scan history in localStorage so users can revisit past scans, inspect details, or delete items.",
+    "The 8-question Awareness Quiz must have interactive option selection, informative breakdown explanations of the psychological bias exploited, and a shareable badge/score card.",
+    "CRITICAL: Always use data-testid attributes on all buttons, links, inputs, and cards (e.g., data-testid='url-scan-input', data-testid='preset-amazon-btn', data-testid='scan-submit-button', data-testid='risk-gauge-score').",
+    "Never use fully transparent backgrounds on headers, dropdowns, or modals. Use backdrop-blur-xl with high-opacity slate tint (e.g., bg-slate-900/90).",
+    "Ensure fully responsive layout across desktop, tablet, and mobile (iPhone/Android viewports)."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "anti_ai_slop": "Avoid standard centered generic layouts. Use tactical grids, layered depths with z-index, cyber badges, scan lines, radar pulses, and crisp 1px borders.",
+    "spacing": "Generous spacing: use p-6, p-8, gap-6, and py-16 on major landing sections.",
+    "typography_rules": "H1 max text-5xl/6xl with tracking-tight. Overlines uppercase tracking-widest with cyan accent.",
+    "contrast": "All text must strictly meet WCAG AA / APCA readability against deep slate backgrounds. Explicit hover colors like hover:text-white hover:bg-blue-600.",
+    "toasts": "Use Sonner for toasts."
+  }
+}
