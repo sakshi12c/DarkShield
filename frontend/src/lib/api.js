@@ -23,4 +23,10 @@ export const deleteScan = (id) => axios.delete(`${API}/scans/${id}`, { params: {
 export const clearScans = () => axios.delete(`${API}/scans`, { params: { device_id: getDeviceId() } });
 export const pdfUrl = (id) => `${API}/scans/${id}/pdf`;
 
-export const errMsg = (e) => e?.response?.data?.detail || "Something went wrong. Please try again.";
+export const errMsg = (e) => {
+  const d = e?.response?.data?.detail;
+  if (Array.isArray(d)) return d[0]?.msg || "Invalid input.";
+  if (d) return d;
+  if (!e?.response) return "Can't reach the DarkShield server. If it was asleep, wait 1 minute and try again.";
+  return `Server error (${e.response.status}). Please try again.`;
+};
